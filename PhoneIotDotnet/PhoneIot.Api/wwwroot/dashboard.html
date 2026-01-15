@@ -1,0 +1,427 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard (Light + GPS)</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: #121a2c;
+            --muted: #97a3b6;
+            --text: #eaf0ff;
+            --accent: #4f8cff;
+            --accent2: #26d07c;
+            --danger: #ff4f6d;
+            --border: rgba(255,255,255,.08);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 18% -12%, rgba(79,140,255,.25), transparent 60%), radial-gradient(900px 500px at 112% 18%, rgba(38,208,124,.16), transparent 55%), var(--bg);
+            color: var(--text);
+            font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+        }
+
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 18px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px
+        }
+
+        @media (min-width:920px) {
+            .grid {
+                grid-template-columns: 1.2fr .8fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.35;
+            margin: 6px 0 0
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 12px
+        }
+
+        .pill {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            background: rgba(0,0,0,.12);
+        }
+
+            .pill.ok {
+                color: #bfffe3;
+                border-color: rgba(38,208,124,.35);
+                background: rgba(38,208,124,.08)
+            }
+
+            .pill.bad {
+                color: #ffd0d8;
+                border-color: rgba(255,79,109,.35);
+                background: rgba(255,79,109,.08)
+            }
+
+        button {
+            appearance: none;
+            border: 0;
+            cursor: pointer;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(180deg, rgba(79,140,255,.95), rgba(79,140,255,.75));
+            box-shadow: 0 10px 18px rgba(79,140,255,.22);
+        }
+
+            button.green {
+                background: linear-gradient(180deg, rgba(38,208,124,.95), rgba(38,208,124,.75));
+                box-shadow: 0 10px 18px rgba(38,208,124,.16);
+            }
+
+            button.danger {
+                background: linear-gradient(180deg, rgba(255,79,109,.95), rgba(255,79,109,.75));
+                box-shadow: 0 10px 18px rgba(255,79,109,.16);
+            }
+
+            button.secondary {
+                background: transparent;
+                color: var(--text);
+                border: 1px solid var(--border);
+                box-shadow: none;
+            }
+
+            button:disabled {
+                opacity: .6;
+                cursor: not-allowed
+            }
+
+        .kv {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .k {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            background: rgba(0,0,0,.12);
+        }
+
+            .k .label {
+                font-size: 12px;
+                color: var(--muted)
+            }
+
+            .k .val {
+                font-size: 16px;
+                margin-top: 6px;
+                font-weight: 800
+            }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: rgba(0,0,0,.2);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 12px;
+            min-height: 130px;
+        }
+
+        a {
+            color: #b9d0ff
+        }
+
+        .mapbox {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(0,0,0,.12);
+        }
+
+        iframe {
+            width: 100%;
+            height: 260px;
+            border: 0;
+            display: block
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,.18);
+            color: var(--text);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="card">
+            <div class="title">
+                <div>
+                    <h1>🖥️ Dashboard (Bật/Tắt đèn + Lấy GPS điện thoại)</h1>
+                    <p class="muted">
+                        Dashboard lấy GPS từ server: <b>GET /api/gps/latest</b>. Điện thoại phải gửi GPS trước (trang phone.html).
+                    </p>
+                </div>
+                <div class="row" style="margin-top:0;justify-content:flex-end">
+                    <span class="pill">DeviceId: <b id="devText">phone-001</b></span>
+                    <span class="pill" id="stPill">GPS: --</span>
+                    <span class="pill">Last: <b id="ts">--</b></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top:14px;">
+            <!-- LEFT: Controls + Data -->
+            <div class="card">
+                <b>🎛️ Điều khiển</b>
+
+                <div class="row">
+                    <button class="primary" onclick="lightOn()">Bật đèn</button>
+                    <button class="danger" onclick="lightOff()">Tắt đèn</button>
+
+                    <button class="green" onclick="fetchGpsOnce()">📍 Lấy GPS (1 lần)</button>
+                    <button class="secondary" onclick="toggleAuto()">Auto: <span id="auto">ON</span></button>
+                </div>
+
+                <div class="kv">
+                    <div class="k">
+                        <div class="label">Latitude</div>
+                        <div class="val" id="lat">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Longitude</div>
+                        <div class="val" id="lng">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Accuracy (m)</div>
+                        <div class="val" id="acc">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Speed (m/s)</div>
+                        <div class="val" id="spd">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Heading (°)</div>
+                        <div class="val" id="hdg">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Maps</div>
+                        <div class="val"><a id="maps" href="#" target="_blank" rel="noreferrer">Open</a></div>
+                    </div>
+                </div>
+
+                <div class="mapbox">
+                    <iframe id="mapFrame" src="about:blank" loading="lazy"></iframe>
+                </div>
+
+                <div class="mono" id="log">Log...</div>
+            </div>
+
+            <!-- RIGHT: Settings -->
+            <div class="card">
+                <b>⚙️ Cấu hình</b>
+                <p class="hint">Nên dùng HTTPS (ví dụ <b>https://IP_PC:5001</b>) để GPS trên điện thoại hoạt động.</p>
+
+                <div class="row">
+                    <span class="pill">API_BASE</span>
+                </div>
+                <input id="apiBaseInput" value="https://192.168.36.103:5001" />
+
+                <div class="row">
+                    <span class="pill">DeviceId</span>
+                </div>
+                <input id="deviceIdInput" value="phone-001" />
+
+                <div class="row">
+                    <button class="secondary" onclick="applyConfig()">Áp dụng</button>
+                    <button class="secondary" onclick="openGpsApi()">Mở /api/gps/latest</button>
+                </div>
+
+                <div class="mono" id="cfg"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== CONFIG (editable in UI) ======
+        let API_BASE = "https://192.168.36.103:5001";
+        let DEVICE_ID = "phone-001";
+
+        // ====== UI Helpers ======
+        const el = (id) => document.getElementById(id);
+        const logEl = el("log");
+        const stPill = el("stPill");
+
+        const log = (s) => logEl.textContent = new Date().toLocaleTimeString() + "  " + s + "\n" + logEl.textContent;
+
+        function setPill(ok, text) {
+            stPill.className = "pill " + (ok ? "ok" : "bad");
+            stPill.textContent = text;
+        }
+
+        function renderCfg() {
+            el("cfg").textContent =
+                `API_BASE  = ${API_BASE}
+DeviceId  = ${DEVICE_ID}
+
+POST ${API_BASE}/api/command/light/on
+POST ${API_BASE}/api/command/light/off
+GET  ${API_BASE}/api/gps/latest?deviceId=${encodeURIComponent(DEVICE_ID)}`;
+            el("devText").textContent = DEVICE_ID;
+        }
+
+        function applyConfig() {
+            API_BASE = el("apiBaseInput").value.trim();
+            DEVICE_ID = el("deviceIdInput").value.trim() || "phone-001";
+            renderCfg();
+            log("⚙️ Applied config");
+            fetchGpsOnce();
+        }
+
+        function openGpsApi() {
+            const url = API_BASE + "/api/gps/latest?deviceId=" + encodeURIComponent(DEVICE_ID);
+            window.open(url, "_blank");
+        }
+
+        // ====== LIGHT COMMANDS ======
+        async function lightOn() {
+            const r = await fetch(API_BASE + "/api/command/light/on", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ deviceId: DEVICE_ID })
+            });
+            log("💡 light_on -> " + r.status);
+        }
+
+        async function lightOff() {
+            const r = await fetch(API_BASE + "/api/command/light/off", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ deviceId: DEVICE_ID })
+            });
+            log("💡 light_off -> " + r.status);
+        }
+
+        // ====== GPS FETCH ======
+        function updateMap(lat, lng) {
+            const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+            el("maps").href = mapsUrl;
+
+            // Embed maps preview (works fine)
+            const embed = `https://www.google.com/maps?output=embed&q=${lat},${lng}&z=16`;
+            el("mapFrame").src = embed;
+        }
+
+        function setGpsFields(g) {
+            el("lat").textContent = Number(g.latitude).toFixed(6);
+            el("lng").textContent = Number(g.longitude).toFixed(6);
+            el("acc").textContent = (g.accuracyMeters ?? 0).toFixed(1);
+            el("spd").textContent = (g.speedMps ?? 0).toFixed(2);
+            el("hdg").textContent = (g.headingDeg ?? 0).toFixed(0);
+            el("ts").textContent = g.ts ? new Date(g.ts).toLocaleTimeString() : "--";
+            updateMap(g.latitude, g.longitude);
+        }
+
+        async function fetchGpsOnce() {
+            try {
+                const url = API_BASE + "/api/gps/latest?deviceId=" + encodeURIComponent(DEVICE_ID);
+                const r = await fetch(url);
+                if (!r.ok) throw new Error("NO DATA (phone chưa gửi GPS)");
+                const g = await r.json();
+
+                setGpsFields(g);
+                setPill(true, "GPS: OK");
+            } catch (e) {
+                setPill(false, "GPS: NO DATA");
+                // không spam log quá nhiều khi auto
+                log("📍 " + e.message);
+            }
+        }
+
+        // ====== AUTO REFRESH ======
+        let auto = true;
+        let timer = null;
+
+        function startAuto() {
+            if (timer) return;
+            timer = setInterval(() => { if (auto) fetchGpsOnce(); }, 1000);
+        }
+
+        function stopAuto() {
+            if (!timer) return;
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function toggleAuto() {
+            auto = !auto;
+            el("auto").textContent = auto ? "ON" : "OFF";
+            log("🔁 Auto " + (auto ? "ON" : "OFF"));
+            if (auto) startAuto();
+        }
+
+        // init
+        renderCfg();
+        startAuto();
+        fetchGpsOnce();
+    </script>
+</body>
+</html>

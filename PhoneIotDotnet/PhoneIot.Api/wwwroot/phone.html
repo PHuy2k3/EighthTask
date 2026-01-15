@@ -1,0 +1,471 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PhoneIoT Sender</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: #121a2c;
+            --muted: #97a3b6;
+            --text: #eaf0ff;
+            --accent: #4f8cff;
+            --accent2: #26d07c;
+            --danger: #ff4f6d;
+            --border: rgba(255,255,255,.08);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(79,140,255,.25), transparent 60%), radial-gradient(900px 500px at 110% 20%, rgba(38,208,124,.18), transparent 55%), var(--bg);
+            color: var(--text);
+            font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width:860px) {
+            .grid {
+                grid-template-columns: 1.1fr .9fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .pill {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+            .pill.ok {
+                color: #bfffe3;
+                border-color: rgba(38,208,124,.35);
+                background: rgba(38,208,124,.08);
+            }
+
+            .pill.bad {
+                color: #ffd0d8;
+                border-color: rgba(255,79,109,.35);
+                background: rgba(255,79,109,.08);
+            }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.35
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        button {
+            appearance: none;
+            border: 0;
+            cursor: pointer;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-weight: 650;
+            background: linear-gradient(180deg, rgba(79,140,255,.95), rgba(79,140,255,.75));
+            color: white;
+            box-shadow: 0 10px 18px rgba(79,140,255,.25);
+        }
+
+            button.secondary {
+                background: transparent;
+                border: 1px solid var(--border);
+                color: var(--text);
+                box-shadow: none;
+            }
+
+            button.danger {
+                background: linear-gradient(180deg, rgba(255,79,109,.95), rgba(255,79,109,.75));
+                box-shadow: 0 10px 18px rgba(255,79,109,.18);
+            }
+
+            button:disabled {
+                opacity: .6;
+                cursor: not-allowed
+            }
+
+        .kv {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .k {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            background: rgba(0,0,0,.12);
+        }
+
+            .k .label {
+                font-size: 12px;
+                color: var(--muted)
+            }
+
+            .k .val {
+                font-size: 16px;
+                margin-top: 6px;
+                font-weight: 700
+            }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: rgba(0,0,0,.2);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 12px;
+            min-height: 140px;
+        }
+
+        a {
+            color: #b9d0ff
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .lightPanel {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            background: rgba(0,0,0,.12);
+            margin-top: 12px;
+        }
+
+        .lightBox {
+            height: 84px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #0b1220;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            letter-spacing: .5px;
+            transition: .15s;
+        }
+
+            .lightBox.on {
+                background: #ffffff;
+                color: #111;
+            }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+
+        <div class="card">
+            <div class="title">
+                <h1>📱 PhoneIoT Sender (GPS + Light)</h1>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                    <div id="netPill" class="pill">API: chưa kiểm tra</div>
+                    <div id="srPill" class="pill">SignalR: chưa kết nối</div>
+                </div>
+            </div>
+
+            <p class="muted">
+                Mở trang này trên <b>điện thoại</b> (cùng Wi-Fi với PC).
+                Bấm “Kiểm tra API” rồi “Gửi GPS”. PC có thể gửi lệnh <b>bật/tắt đèn</b> qua SignalR.
+                <span class="small">Lưu ý: cấp quyền Location.</span>
+            </p>
+
+            <div class="row">
+                <button id="btnCheck" onclick="checkApi()">Kiểm tra API</button>
+                <button id="btnSend" onclick="sendGpsOnce()" disabled>Gửi GPS (1 lần)</button>
+                <button id="btnWatch" class="secondary" onclick="toggleWatch()" disabled>GPS Realtime: OFF</button>
+                <button class="secondary" onclick="clearLog()">Xoá log</button>
+            </div>
+
+            <div class="lightPanel">
+                <div class="row" style="margin-top:0;">
+                    <div class="pill">DeviceId: <b id="vDevice">phone-001</b></div>
+                    <div class="pill">Light: <b id="vLight">OFF</b></div>
+                </div>
+                <div class="lightBox" id="lightBox">LIGHT OFF</div>
+                <div class="row">
+                    <button onclick="lightOn()">Bật đèn (test)</button>
+                    <button class="secondary" onclick="lightOff()">Tắt đèn (test)</button>
+                </div>
+                <p class="small">Đèn = màn hình trắng/đen (web chắc chắn chạy).</p>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top:14px;">
+            <div class="card">
+                <b>📌 Dữ liệu GPS hiện tại</b>
+                <div class="kv">
+                    <div class="k">
+                        <div class="label">Time</div>
+                        <div class="val" id="vTime">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Latitude</div>
+                        <div class="val" id="vLat">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Longitude</div>
+                        <div class="val" id="vLng">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Accuracy (m)</div>
+                        <div class="val" id="vAcc">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Speed (m/s)</div>
+                        <div class="val" id="vSpeed">—</div>
+                    </div>
+                    <div class="k">
+                        <div class="label">Maps</div>
+                        <div class="val"><a id="mapsLink" href="#" target="_blank" rel="noreferrer">Open</a></div>
+                    </div>
+                </div>
+
+                <div class="mono" id="log"></div>
+            </div>
+
+            <div class="card">
+                <b>⚙️ Cấu hình</b>
+                <p class="muted" style="margin-top:8px;">
+                    Chỉnh <b>API_BASE</b> đúng IP PC.
+                </p>
+                <div class="mono" id="cfg"></div>
+                <p class="small">Android Chrome: Allow Location để realtime ổn.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script>
+        // ✅ đổi IP theo PC của bạn
+        const API_BASE = "https://192.168.36.103:5001";
+
+        const API_CHECK = API_BASE + "/";
+        const GPS_POST = API_BASE + "/api/gps";
+        const HUB_URL = API_BASE + "/hub/iot";
+
+        const DEVICE_ID = "phone-001";
+
+        document.getElementById("cfg").textContent =
+            `API_BASE   = ${API_BASE}
+GET /       = ${API_CHECK}
+POST /api/gps = ${GPS_POST}
+SignalR Hub = ${HUB_URL}
+deviceId    = ${DEVICE_ID}`;
+
+        const el = (id) => document.getElementById(id);
+        const logEl = el("log");
+        const apiPill = el("netPill");
+        const srPill = el("srPill");
+        const btnSend = el("btnSend");
+        const btnWatch = el("btnWatch");
+
+        const vLight = el("vLight");
+        const lightBox = el("lightBox");
+
+        el("vDevice").textContent = DEVICE_ID;
+
+        function append(s) {
+            logEl.textContent = (new Date().toLocaleTimeString() + "  " + s + "\n") + logEl.textContent;
+        }
+        function setPill(pillEl, ok, text) {
+            pillEl.className = "pill " + (ok ? "ok" : "bad");
+            pillEl.textContent = text;
+        }
+        function clearLog() { logEl.textContent = ""; }
+
+        function lightOn() {
+            vLight.textContent = "ON";
+            lightBox.classList.add("on");
+            lightBox.textContent = "LIGHT ON";
+            try { navigator.vibrate?.(80); } catch { }
+            append("✅ Light ON (UI)");
+        }
+        function lightOff() {
+            vLight.textContent = "OFF";
+            lightBox.classList.remove("on");
+            lightBox.textContent = "LIGHT OFF";
+            append("🛑 Light OFF (UI)");
+        }
+
+        async function checkApi() {
+            setPill(apiPill, false, "API: checking…");
+            try {
+                const r = await fetch(API_CHECK, { method: "GET" });
+                const t = await r.text();
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                setPill(apiPill, true, "API: OK");
+                btnSend.disabled = false;
+                btnWatch.disabled = false;
+                append("✅ GET / OK: " + t);
+            } catch (e) {
+                setPill(apiPill, false, "API: FAIL");
+                btnSend.disabled = true;
+                btnWatch.disabled = true;
+                append("❌ Không gọi được API: " + e.message);
+                append("Gợi ý: kiểm tra IP, Wi-Fi, firewall port 5000.");
+            }
+        }
+
+        function setFields(p) {
+            el("vTime").textContent = new Date().toLocaleString();
+            el("vLat").textContent = p.latitude ?? "—";
+            el("vLng").textContent = p.longitude ?? "—";
+            el("vAcc").textContent = p.accuracyMeters ?? "—";
+            el("vSpeed").textContent = (p.speedMps ?? "—");
+            el("mapsLink").href = `https://www.google.com/maps?q=${p.latitude},${p.longitude}`;
+        }
+
+        async function postGps(payload) {
+            const res = await fetch(GPS_POST, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return await res.json(); // {ok:true}
+        }
+
+        function buildPayloadFromPos(pos) {
+            const c = pos.coords;
+            return {
+                deviceId: DEVICE_ID,
+                latitude: c.latitude,
+                longitude: c.longitude,
+                accuracyMeters: c.accuracy ?? null,
+                speedMps: c.speed ?? null,
+                headingDeg: c.heading ?? null,
+                altitudeMeters: c.altitude ?? null,
+                ts: new Date().toISOString()
+            };
+        }
+
+        function sendGpsOnce() {
+            if (!navigator.geolocation) {
+                append("❌ Trình duyệt không hỗ trợ GPS");
+                return;
+            }
+            append("📡 Đang lấy GPS (1 lần)…");
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const payload = buildPayloadFromPos(pos);
+                setFields(payload);
+
+                try {
+                    const json = await postGps(payload);
+                    append("✅ POST /api/gps OK: " + JSON.stringify(json));
+                } catch (e) {
+                    append("❌ POST /api/gps fail: " + e.message);
+                    append("Gợi ý: CORS / firewall / sai URL.");
+                }
+            }, (err) => {
+                append("❌ GPS error: " + err.message);
+            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 1000 });
+        }
+
+        let watchId = null;
+        function toggleWatch() {
+            if (!navigator.geolocation) {
+                append("❌ Trình duyệt không hỗ trợ GPS");
+                return;
+            }
+
+            if (watchId !== null) {
+                navigator.geolocation.clearWatch(watchId);
+                watchId = null;
+                btnWatch.textContent = "GPS Realtime: OFF";
+                append("🛑 watchPosition stopped");
+                return;
+            }
+
+            append("📡 watchPosition started (hãy Allow Location)...");
+            btnWatch.textContent = "GPS Realtime: ON";
+
+            watchId = navigator.geolocation.watchPosition(async (pos) => {
+                const payload = buildPayloadFromPos(pos);
+                setFields(payload);
+                try { await postGps(payload); } catch { }
+            }, (err) => {
+                append("❌ GPS watch error: " + err.message);
+            }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
+        }
+
+        // ===== SignalR (receive light commands) =====
+        const conn = new signalR.HubConnectionBuilder()
+            .withUrl(HUB_URL)
+            .withAutomaticReconnect()
+            .build();
+
+        conn.on("light_on", () => lightOn());
+        conn.on("light_off", () => lightOff());
+
+        conn.onreconnecting(() => setPill(srPill, false, "SignalR: reconnecting…"));
+        conn.onreconnected(async () => {
+            setPill(srPill, true, "SignalR: connected");
+            try { await conn.invoke("Register", DEVICE_ID); } catch { }
+        });
+
+        (async () => {
+            try {
+                await conn.start();
+                await conn.invoke("Register", DEVICE_ID);
+                setPill(srPill, true, "SignalR: connected");
+                append("🔌 SignalR connected + registered: " + DEVICE_ID);
+            } catch (e) {
+                setPill(srPill, false, "SignalR: FAIL");
+                append("❌ SignalR connect fail: " + (e?.message || e));
+            }
+        })();
+    </script>
+</body>
+</html>

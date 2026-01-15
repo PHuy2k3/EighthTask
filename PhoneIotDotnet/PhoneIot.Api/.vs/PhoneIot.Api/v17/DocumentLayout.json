@@ -1,0 +1,79 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{81D0B0AD-33B8-22AD-19F6-8B071997AF8E}|PhoneIot.Api.csproj|d:\\cmc_task\\eighth-task\\phoneiotdotnet\\phoneiot.api\\wwwroot\\dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{81D0B0AD-33B8-22AD-19F6-8B071997AF8E}|PhoneIot.Api.csproj|solutionrelative:wwwroot\\dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{81D0B0AD-33B8-22AD-19F6-8B071997AF8E}|PhoneIot.Api.csproj|d:\\cmc_task\\eighth-task\\phoneiotdotnet\\phoneiot.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{81D0B0AD-33B8-22AD-19F6-8B071997AF8E}|PhoneIot.Api.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{81D0B0AD-33B8-22AD-19F6-8B071997AF8E}|PhoneIot.Api.csproj|d:\\cmc_task\\eighth-task\\phoneiotdotnet\\phoneiot.api\\wwwroot\\phone.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{81D0B0AD-33B8-22AD-19F6-8B071997AF8E}|PhoneIot.Api.csproj|solutionrelative:wwwroot\\phone.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "dashboard.html",
+              "DocumentMoniker": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\wwwroot\\dashboard.html",
+              "RelativeDocumentMoniker": "wwwroot\\dashboard.html",
+              "ToolTip": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\wwwroot\\dashboard.html",
+              "RelativeToolTip": "wwwroot\\dashboard.html",
+              "ViewState": "AgIAAI0BAAAAAAAAAAAAAKsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-01-15T02:57:12.778Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "phone.html",
+              "DocumentMoniker": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\wwwroot\\phone.html",
+              "RelativeDocumentMoniker": "wwwroot\\phone.html",
+              "ToolTip": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\wwwroot\\phone.html",
+              "RelativeToolTip": "wwwroot\\phone.html",
+              "ViewState": "AgIAABABAAAAAAAAAAAnwCgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-01-15T02:56:34.94Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\CMC_Task\\eighth-task\\PhoneIotDotnet\\PhoneIot.Api\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAqwEYAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-15T02:26:27.413Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
